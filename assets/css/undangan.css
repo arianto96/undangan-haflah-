@@ -1,0 +1,388 @@
+/* FILE: undangan.css
+   UPDATE: 21 Januari 2026
+   DESCRIPTION: Optimized for Ferdigital - Ponpes Al-Fauzaniyah
+*/
+:root {
+    --navy-dark: #0a192f;
+    --navy-light: #112240;
+    /* Gradasi emas yang lebih panjang untuk dianimasikan */
+    --gold-shimmer: linear-gradient(
+        to right, 
+        #bf953f 0%, 
+        #fcf6ba 25%, 
+        #b38728 50%, 
+        #fcf6ba 75%, 
+        #bf953f 100%
+    );
+}
+
+/* Animasi Inti: Menggerakkan posisi background */
+@keyframes shimmer-gold {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 100% 50%; }
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f9; 
+    color: var(--navy-dark);
+    line-height: 1.6;
+}
+
+/* HALAMAN SECTION */
+.bab-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    overflow: hidden;
+}
+
+.bab-background {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('../img/islamic-background.jpg'); 
+    background-size: cover; 
+    background-position: center;
+    opacity: 0.15; 
+    z-index: 1;
+}
+
+.bab-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    max-width: 550px;
+}
+
+.logo-bab { width: 70px; height: auto; margin-bottom: 15px; }
+
+/* DEKORASI POJOK */
+.bab-section::before, .bab-section::after, .corner-bottom-left, .corner-bottom-right {
+    content: ""; position: absolute; width: 80px; height: 80px;
+    background-image: url('../img/borderpojok.png');
+    background-size: contain; background-repeat: no-repeat;
+    z-index: 3; pointer-events: none;
+}
+.bab-section::before { top: 0; left: 0; transform: rotate(270deg); }
+.bab-section::after { top: 0; right: 0; }
+.corner-bottom-left { bottom: 0; left: 0; transform: rotate(180deg); }
+.corner-bottom-right { bottom: 0; right: 0; transform: rotate(90deg); }
+
+/* TIPOGRAFI */
+.title-gold { 
+    background: var(--gold-shimmer);
+    background-size: 200% auto; /* Penting: harus lebih besar agar bisa digeser */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-family: 'Amiri', serif;
+    font-weight: bold;
+    animation: shimmer-gold 3s linear infinite; /* Animasi berjalan terus */
+}
+.salam { font-weight: 600; margin: 15px 0; color: var(--navy-dark); font-size: 14px; }
+.text-content { font-size: 14px; line-height: 1.8; }
+.text-content em { font-style: italic; } /* Khusus Jazakumullah bil Khoir */
+
+/* INFO ACARA (TITIK DUA SEJAJAR) */
+.event-info-compact {
+    margin: 25px auto;
+    background: #ffffff; 
+    border: 1px solid #c5a059;
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.info-row-compact {
+    display: flex;
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    text-align: left;
+}
+
+.info-row-compact .label { width: 75px; font-weight: 600; }
+.info-row-compact .separator { margin-right: 10px; }
+.info-row-compact .value { flex: 1; }
+
+.underline { border-bottom: 1.5px solid #2f3e2e; display: inline-block; padding-bottom: 1px; }
+.hijri-text { font-size: 13px; color: #b79b3c; margin-top: 3px; display: block; }
+
+.time-badge {
+    background: var(--navy-light); padding: 8px 18px; border-radius: 12px; color: #c5a059;
+    font-size: 14px; font-weight: 600; border: 1px solid #c5a059; margin-top: 12px;
+}
+
+/* AGENDA */
+.agenda-box {
+    background: rgba(255, 255, 255, 0.7); border: 1.5px solid #d4af37;
+    padding: 25px; border-radius: 15px; margin-top: 25px; text-align: left;
+}
+.agenda-group h3 { border-left: 5px solid #d4af37; padding-left: 12px; margin: 15px 0 10px; font-size: 18px; }
+.agenda-group ul, .agenda-group ol { margin-left: 20px; font-size: 14px; }
+
+/* SIGNATURE */
+.sign-section { display: flex; justify-content: space-around; margin-top: 30px; }
+.sign-item hr { border: 0; border-top: 1px solid #ccc; margin: 5px 0; }
+.name-kiai { font-family: 'Amiri', serif; font-size: 28px; color: var(--navy-dark); margin-top: 5px; }
+
+/* RSVP FORM */
+.rsvp-form { display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+.rsvp-form input, .rsvp-form textarea, .rsvp-form select {
+    padding: 12px; border-radius: 10px; border: 1px solid #e0d6b5; font-family: inherit; font-size: 14px;
+}
+.btn-primary { 
+    background: var(--gold-shimmer);
+    background-size: 200% auto;
+    color: #4a3708; border: none; padding: 14px; 
+    border-radius: 30px; font-weight: 600; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(191, 149, 63, 0.4);
+    animation: shimmer-gold 4s linear infinite;
+}
+.btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(191, 149, 63, 0.6);
+    filter: brightness(1.1);
+}
+
+/* SCROLLBOX UCAPAN (INI YANG ANDA MINTA) */
+.scroll-box {
+    margin-top: 30px;
+    max-height: 380px; /* Batasan tinggi */
+    overflow-y: auto;  /* Scroll aktif jika penuh */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.4);
+    border-radius: 15px;
+}
+
+/* Desain Scrollbar Emas */
+.scroll-box::-webkit-scrollbar { width: 6px; }
+.scroll-box::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+
+.card-ucapan {
+    background: white; border-radius: 12px; padding: 15px;
+    text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    border: 1px solid #eee;
+}
+.card-ucapan strong { color: #3b5b3b; font-size: 15px; display: block; }
+.card-ucapan small { color: #b79b3c; font-size: 12px; }
+.card-ucapan p { font-size: 13px; margin-top: 6px; color: #444; }
+
+
+/* Menghilangkan bullet standar dan mengatur posisi ikon */
+.agenda-group ul, .agenda-group ol {
+    list-style: none; /* Hilangkan angka/titik bawaan */
+    margin-left: 10px;
+}
+
+.agenda-group li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+/* KODE ANIMASI BERPUTAR */
+.icon-spin {
+    display: inline-block;
+    color: #d4af37; /* Warna emas */
+    font-size: 14px;
+    animation: spin-logic 3s linear infinite; /* Putar terus menerus */
+}
+
+@keyframes spin-logic {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* --- FOOTER DEKORATIF --- */
+.footer-dekoratif {
+    position: relative;
+    width: 100%;
+    height: 100vh; /* Mengisi seluruh tinggi layar */
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Konten berada di tengah secara vertikal */
+    align-items: center;    /* Konten berada di tengah secara horizontal */
+    background-color: var(--navy-dark);
+    overflow: hidden;
+}
+
+.mandala-container {
+    position: absolute;
+    top: 50%; /* Pindahkan ke tengah layar */
+    left: 50%;
+    transform: translate(-50%, -50%); /* Benar-benar di tengah */
+    width: 100%; /* Ukuran besar untuk kesan background */
+    z-index: 1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+.mandala-rotate {
+    width: 100%;
+    height: auto;
+    animation: spin-slow 60s linear infinite;
+    filter: invert(1) brightness(2);
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%; /* Mengambil seluruh tinggi container */
+}
+
+.footer-logo-box {
+    flex-grow: 1; /* Memberikan ruang agar banner terdorong ke bawah */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px; /* Jarak antar logo */
+}
+
+.logo-footer {
+    width: 140px; 
+    height: auto;
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.1));
+}
+
+/* Banner Paling Bawah */
+.footer-banner {
+    background-color: var(--navy-light); 
+    border-top: 3px solid #bf953f; /* Garis pembatas emas */
+    color: #ffffff;
+    padding: 40px 20px;
+    width: 100%;
+    z-index: 3;
+    text-align: center;
+    position: relative;
+}
+
+.footer-banner h3 {
+    font-size: 14px;
+    letter-spacing: 3px;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.footer-banner h2 {
+    background: var(--gold-shimmer);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer-gold 3s linear infinite;
+    font-weight: 800;
+}
+
+.banner-line {
+    width: 100px;
+    height: 3px;
+    background: var(--gold-shimmer);
+    background-size: 200% auto;
+    margin: 15px auto;
+    animation: shimmer-gold 2s linear infinite;
+}
+
+.footer-banner p {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 10px;
+}
+
+.footer-banner a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+
+/* Animasi Putar Lambat untuk Mandala */
+@keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Responsive untuk HP */
+@media (max-width: 480px) {
+    .footer-dekoratif {
+        height: 100vh; /* Tetap satu layar penuh */
+    }
+
+    .mandala-container { 
+        width: 150%; /* Diperbesar sedikit agar pola mandala lebih memenuhi layar HP */
+        top: 43%;    /* Paksa ke tengah vertikal */
+        left: 50%;   /* Paksa ke tengah horizontal */
+        transform: translate(-50%, -50%); /* Titik pusat benar-benar di tengah */
+        opacity: 0.08; /* Sedikit lebih tipis agar teks sekretariat tetap terbaca jelas */
+    }
+
+    .footer-logo-box {
+        gap: 10px;
+    }
+
+    .logo-footer { 
+        width: 100px; /* Ukuran logo disesuaikan untuk layar kecil */
+    }
+
+    .footer-banner {
+        padding: 30px 15px; /* Padding lebih rapat */
+    }
+
+    .footer-banner h2 { 
+        font-size: 18px; 
+        letter-spacing: 2px; 
+    }
+}
+
+
+
+
+/* --- SISTEM ANIMASI REVEAL --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Delay untuk elemen anak di dalam class reveal */
+.d1 { transition-delay: 0.2s; }
+.d2 { transition-delay: 0.4s; }
+.d3 { transition-delay: 0.6s; }
+
+/* Tambahan: Animasi halus untuk background saat discroll */
+.bab-background {
+    transition: transform 2s ease-out;
+}
+.reveal.active ~ .bab-background {
+    transform: scale(1.05);
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Undangan Haflah - Ponpes Al-Fauzaniyah</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/undangan.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+  <div class="main-wrapper">
+    
+    <section class="bab-section">
+      <div class="bab-background"></div>
+      <span class="corner-bottom-left"></span>
+      <span class="corner-bottom-right"></span>
+
+      <div class="bab-content reveal">
+        <img src="assets/img/logo_ponpes1.png" alt="Logo Ponpes" class="logo-bab d1">
+        <h2 class="title-gold d2">Prakata</h2>
+        <p class="salam d3">Assalamu’alaikum warahmatullahi wabarakatuh</p>
+        
+        <p class="text-content reveal d1">
+          Dengan penuh rasa hormat, Kami mengharap kehadiran Saudara/i dalam acara <br>
+          <strong>Haflah Akhirussannah Ponpes Al-Fauzaniyah Mojo Kediri</strong>, yang Insya Allah dilaksanakan pada:
+        </p>
+
+        <div class="event-info-compact reveal d2">
+          <div class="info-row-compact">
+            <span class="label">Hari</span>
+            <span class="separator">:</span>
+            <span class="value">Sabtu Malam Ahad</span>
+          </div>
+          <div class="info-row-compact">
+            <span class="label">Tanggal</span>
+            <span class="separator">:</span>
+            <div class="value">
+              <span class="underline">7 Februari 2026</span>
+              <span class="hijri-text">19 Sya'ban 1447 H</span>
+            </div>
+          </div>
+          <div class="time-badge">Pukul 18.00 WIB</div>
+        </div>
+
+        <div class="reveal d3">
+            <p class="text-content" style="margin-top: 15px;">
+              <strong>Tempat:</strong><br> Pondok Pesantren Al-Fauzaniyah
+            </p>
+            <p class="text-content" style="margin-top: 15px; font-size: 13px;">
+              Demikian undangan ini. Atas kehadirannya kami sampaikan terima kasih, teriring doa <em>Jazakumullah bil Khoir.</em>
+            </p>
+            <p class="salam">Wassalamu’alaikum warahmatullahi wabarakatuh</p>
+        </div>
+
+        <div class="sign-section reveal d3">
+          <div class="sign-item">
+            <strong>Alfan Taufiqi</strong>
+            <hr>
+            <p>Ketua Umum</p>
+          </div>
+          <div class="sign-item">
+            <strong>Talita Nur Aqmarina</strong>
+            <hr>
+            <p>Sekretaris</p>
+          </div>
+        </div>
+        <br>
+        <div class="kiai-section reveal d3">
+          <p>Mengetahui,</p>
+          <p>An. Dewan Masyayikh</p>
+          <h3 class="name-kiai">Kyai Masruhki</h3>
+        </div>
+      </div>
+    </section>
+
+    <section class="bab-section">
+      <div class="bab-background"></div>
+      <span class="corner-bottom-left"></span>
+      <span class="corner-bottom-right"></span>
+
+      <div class="bab-content reveal">
+        <h2 class="title-gold">Susunan Acara</h2>
+        <div class="agenda-box d1">
+            <div class="agenda-group">
+                <h3>Pra Acara</h3>
+                <ul>
+                <li><span class="icon-spin">✦</span> Lalaran Nadhom Banjari</li>
+                </ul>
+            </div>
+            <div class="agenda-group">
+                <h3>Acara Utama</h3>
+                <ol>
+                <li><span class="icon-spin">✦</span> Pembukaan</li>
+                <li><span class="icon-spin">✦</span> Pembacaan Ayat Suci Al-Qur'an</li>
+                <li><span class="icon-spin">✦</span> Sambutan-sambutan</li>
+                <li><span class="icon-spin">✦</span> Pengumuman Santri Berprestasi</li>
+                <li><span class="icon-spin">✦</span> Gema Sholawat Nabi</li>
+                <li><span class="icon-spin">✦</span> Mauidhoh Hasanah</li>
+                <li><span class="icon-spin">✦</span> Doa dan Penutup</li>
+                </ol>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bab-section">
+        <div class="bab-background"></div>
+        <span class="corner-bottom-left"></span>
+        <span class="corner-bottom-right"></span>
+
+        <div class="bab-content reveal">
+            <h2 class="title-gold">Konfirmasi Kehadiran</h2>
+            <form class="rsvp-form d1" id="rsvpForm">
+                <input type="text" id="nama" placeholder="Nama Anda" required>
+                <textarea id="ucapan" placeholder="Tulis ucapan atau doa..." rows="3"></textarea>
+                <select id="status" required>
+                    <option value="">-- Pilih Status --</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+                <button type="submit" class="btn-primary">Kirim Ucapan</button>
+            </form>
+
+            <div id="daftar-ucapan" class="scroll-box d2">
+            </div>
+        </div>
+    </section>
+
+    <section class="footer-dekoratif">
+        <div class="mandala-container">
+            <img src="assets/img/islamic-mandala.svg" alt="Mandala" class="mandala-rotate">
+        </div>
+
+        <div class="footer-content reveal">
+            <div class="footer-logo-box d1">
+                <img src="assets/img/logo_ponpes1.png" alt="Logo Madrasah" class="logo-footer">
+                <img src="assets/img/logo_ponpes2.png" alt="Logo Madrasah" class="logo-footer">
+            </div>
+            
+            <div class="footer-banner d2">
+                <h3>PONDOK PESANTREN</h3>
+                <h2>AL-FAUZANIYAH</h2>
+                <div class="banner-line"></div>
+                <p>© 2026 Pondok Pesantren Al-Fauzaniyah.</p>
+            </div>
+        </div>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+  <script src="assets/js/script.js"></script> </body>
+</html>
